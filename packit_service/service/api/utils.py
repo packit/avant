@@ -26,6 +26,7 @@ from packit_service.models import (
 
 def response_maker(result: Any, status: HTTPStatus = HTTPStatus.OK):
     """response_maker is a wrapper around flask's make_response"""
+    """This function uses Jsonify and directly sets the status code than being a wrapper to it """
     resp = jsonify(result)
     resp.status_code = status.value
     return resp
@@ -108,11 +109,15 @@ def get_sync_release_info(sync_release_model: SyncReleaseModel):
 
 
 def get_project_info(project: Union[AnityaProjectModel, GitProjectModel]):
-    result_dict = {}
+    """Changed result_dict={} --> result_dict=dict()
+    
+ This is to avoid none values in the result dictionary"""
+    result_dict = dict()
+    """change multiple line none value declaration to single line none value declaration for better readability"""
+    anitya_project_id = anitya_project_name = anitya_package = project_url = repo_name = repo_namespace = None
 
-    anitya_project_id = anitya_project_name = anitya_package = None
-    project_url = repo_name = repo_namespace = None
-
+    """return "" (empty string) if project is none """
+    
     if isinstance(project, AnityaProjectModel):
         anitya_project_id = project.project_id if project else ""
         anitya_project_name = project.project_name if project else ""
